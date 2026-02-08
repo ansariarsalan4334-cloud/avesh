@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .gallery {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .thumbnail {
+            width: 100px;
+            height: 70px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .thumbnail:hover {
+            transform: scale(1.1);
+        }
+
+        .preview {
+            margin-top: 20px;
+        }
+
+        .preview img {
+            width: 400px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Click a thumbnail to view larger image</h2>
+
+    <div class="gallery">
+        <img src="https://www.hdwallpapers.in/download/2024_lamborghini_revuelto_car_4k_5k_hd_cars-HD.jpg"
+            class="thumbnail" alt="Image 1">
+        <img src="https://picsum.photos/id/1025/200/150" class="thumbnail" alt="Image 2">
+        <img src="https://picsum.photos/id/1035/200/150" class="thumbnail" alt="Image 3">
+        <img src="https://picsum.photos/id/1042/200/150" class="thumbnail" alt="Image 4">
+    </div>
+
+    <div class="preview">
+        <img id="largeImage" src="https://picsum.photos/id/1011/600/400" alt="Large Preview">
+    </div>
+
+    <script>
+        // Select all thumbnails
+        const thumbnails = document.querySelectorAll('.thumbnail');
+        const largeImage = document.getElementById('largeImage');
+
+        // Add click event listener to each thumbnail
+        thumbnails.forEach(thumbnail => {
+            thumbnail.addEventListener('click', function () {
+                // Replace large image source with clicked thumbnail (larger version)
+                const newSrc = this.src.replace('/200/150', '/600/400');
+                largeImage.src = newSrc;
+            });
+        });
+    </script>
+
+</body>
+
+</html>
